@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>독서 통계</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--blue:#2E6BFF;--ink:#37352F;--mut:#9B9A97;--line:#E9E9E7}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent}
+body{font-family:Pretendard,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;color:var(--ink);padding:2px}
+.row{display:flex;gap:10px;margin-bottom:10px}
+.card{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.lab{font-size:12px;color:var(--mut)}
+.big{font-size:28px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.big small{font-size:13px;font-weight:600;color:var(--mut);margin-left:3px}
+.tt{font-size:13px;font-weight:600;margin-bottom:6px}
+.hb{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12px}
+.hb .k{width:58px;color:var(--mut)}.hb .tr{flex:1;background:#F1F1EF;border-radius:3px;height:13px}
+.hb .tr b{display:block;height:100%;background:var(--blue);border-radius:3px;width:0;transition:width .8s}
+.hb .v{width:46px;text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:flex;gap:4px;height:118px;align-items:flex-end;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col span{font-size:11px;color:var(--mut)}.col i{display:block;width:24px;border-radius:3px 3px 0 0;background:#B3CAFF;height:0;transition:height .8s}
+.col.hot i{background:var(--blue)}
+.xl{display:flex;gap:4px;margin-top:4px}.xl div{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.st{display:flex;height:14px;border-radius:4px;overflow:hidden;margin-top:14px;background:#F1F1EF}
+.st div{height:100%}
+.sl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:9px;gap:6px;flex-wrap:wrap}
+.foot{font-size:11px;color:var(--mut);margin-top:12px;line-height:1.5}
+@media(max-width:700px){.row{flex-wrap:wrap}.card{flex:1 1 45%}}
+</style></head><body>
+<div class="row" id="nums"></div>
+<div class="row">
+ <div class="card"><div class="tt">분야별 쪽수 합계</div><div id="hb"></div></div>
+ <div class="card"><div class="tt">출판연도별 권수</div><div class="cols" id="cols"></div><div class="xl" id="xl"></div></div>
+</div>
+<div class="row"><div class="card"><div class="tt">읽기 상태</div><div class="st" id="st"></div><div class="sl" id="sl"></div>
+<div class="foot">책 상태를 '읽는 중'·'완독'으로 바꾸면 막대가 채워집니다 · 기준: 나의 책장 16권</div></div></div>
+<script>
+const BOOKS=[{"t": "가호", "g": "소설", "p": 376, "d": "2026-10-21", "s": "읽고 싶음"}, {"t": "트렌드 코리아 2027", "g": "경제경영", "p": 400, "d": "2026-09-30", "s": "읽고 싶음"}, {"t": "세네카, 오늘을 빼앗기고 있는 당신에게", "g": "철학", "p": 236, "d": "2026-07-01", "s": "읽고 싶음"}, {"t": "싯다르타", "g": "소설", "p": 240, "d": "2002-01-20", "s": "읽고 싶음"}, {"t": "한국사 이상현상 연구원", "g": "소설", "p": 500, "d": "2026-08-31", "s": "읽고 싶음"}, {"t": "모순", "g": "소설", "p": 307, "d": "2013-04-01", "s": "읽고 싶음"}, {"t": "서늘한 대화", "g": "과학·AI", "p": 432, "d": "2026-10-15", "s": "읽고 싶음"}, {"t": "가짜 돈 진짜 부", "g": "경제경영", "p": 412, "d": "2026-10-16", "s": "읽고 싶음"}, {"t": "쇼펜하우어 인생수업", "g": "철학", "p": 0, "d": "2024-02-20", "s": "읽고 싶음"}, {"t": "브람스를 좋아하세요", "g": "소설", "p": 160, "d": "2008-05-02", "s": "읽고 싶음"}, {"t": "옥스브리지의 철학 수업", "g": "철학", "p": 608, "d": "2026-09-02", "s": "읽고 싶음"}, {"t": "마음의 어휘력", "g": "에세이", "p": 240, "d": "2026-08-11", "s": "읽고 싶음"}, {"t": "공부의 종말", "g": "과학·AI", "p": 328, "d": "2026-11-11", "s": "읽고 싶음"}, {"t": "수족관", "g": "소설", "p": 380, "d": "2024-01-11", "s": "읽고 싶음"}, {"t": "데미안", "g": "소설", "p": 248, "d": "2009-01-20", "s": "읽고 싶음"}, {"t": "빨강의 자서전", "g": "시", "p": 0, "d": "2024-11-25", "s": "읽고 싶음"}];
+const n=BOOKS.length, done=BOOKS.filter(b=>b.s==='완독').length, ing=BOOKS.filter(b=>b.s==='읽는 중').length;
+const pages=BOOKS.reduce((a,b)=>a+b.p,0);
+document.getElementById('nums').innerHTML=[['📚 전체 도서',n,'권'],['📖 읽는 중',ing,'권'],['✅ 완독',done,'권'],['📄 총 쪽수',pages.toLocaleString(),'쪽']]
+ .map(([l,v,u])=>`<div class="card"><div class="lab">${l}</div><div class="big">${v}<small>${u}</small></div></div>`).join('');
+const gp={};BOOKS.forEach(b=>{if(b.p)gp[b.g]=(gp[b.g]||0)+b.p});
+const ge=Object.entries(gp).sort((a,b)=>b[1]-a[1]),mx=ge[0][1];
+document.getElementById('hb').innerHTML=ge.map(([k,v])=>`<div class="hb"><span class="k">${k}</span><div class="tr"><b data-w="${v/mx*100}"></b></div><span class="v">${v.toLocaleString()}</span></div>`).join('');
+const yr={};BOOKS.forEach(b=>{const y=b.d.slice(0,4);yr[y]=(yr[y]||0)+1});
+const ys=Object.keys(yr).sort(),ym=Math.max(...Object.values(yr)),cy=String(new Date().getFullYear());
+document.getElementById('cols').innerHTML=ys.map(y=>`<div class="col ${y===cy?'hot':''}"><span>${yr[y]}</span><i data-h="${yr[y]/ym*92}"></i></div>`).join('');
+document.getElementById('xl').innerHTML=ys.map(y=>`<div>${y}</div>`).join('');
+const S=[['🔖 읽고 싶음','읽고 싶음','#B3CAFF'],['📖 읽는 중','읽는 중','#5C8DFF'],['✅ 완독','완독','#2E6BFF'],['⏸ 중단','중단','#D3D3D0']];
+document.getElementById('st').innerHTML=S.map(([l,k,c])=>{const v=BOOKS.filter(b=>b.s===k).length;return v?`<div style="flex:${v};background:${c}"></div>`:''}).join('');
+document.getElementById('sl').innerHTML=S.map(([l,k])=>`<span>${l} ${BOOKS.filter(b=>b.s===k).length}</span>`).join('');
+requestAnimationFrame(()=>setTimeout(()=>{document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h+'px')},50));
+</script></body></html>
