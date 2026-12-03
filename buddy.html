@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>독서 비서</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#37352F;overflow:hidden}
+.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 10px 10px;position:relative;user-select:none}
+.bubble{position:absolute;left:50%;top:10px;transform:translate(-50%,8px) scale(.92);opacity:0;width:calc(100% - 20px);max-width:260px;background:#fff;border:1px solid #E4E2DD;border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.5;box-shadow:0 6px 18px rgba(55,53,47,.10);transition:opacity .25s,transform .3s cubic-bezier(.2,1.4,.4,1);pointer-events:none;text-align:left;word-break:keep-all}
+.bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid #E4E2DD;border-bottom:1px solid #E4E2DD;transform:translateX(-50%) rotate(45deg)}
+.bubble b{color:#D97757}
+.char{width:132px;height:132px;cursor:pointer;animation:bob 3s ease-in-out infinite;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
+.char.hop{animation:hop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes hop{0%{transform:scale(1,1)}25%{transform:scale(1.12,.86)}55%{transform:translateY(-16px) scale(.94,1.08)}100%{transform:translateY(0) scale(1,1)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.happy .eye{display:none}.smile-eye{display:none}.happy .smile-eye{display:block}
+.name{margin-top:6px;font-size:12px;font-weight:600}
+.hint{font-size:11px;color:#9B9A97;margin-top:2px}
+.spark{position:absolute;font-size:14px;pointer-events:none;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),-46px) scale(.6);opacity:0}}
+</style></head><body>
+<div class="wrap" id="wrap">
+  <div class="bubble" id="bubble"></div>
+  <svg class="char" id="char" viewBox="0 0 140 140" aria-label="독서 비서 캐릭터">
+    <ellipse cx="70" cy="132" rx="38" ry="5" fill="#000" opacity=".07"/>
+    <!-- antenna -->
+    <line x1="70" y1="26" x2="70" y2="12" stroke="#C4643F" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="70" cy="10" r="5" fill="#F2B57E"/>
+    <!-- body -->
+    <rect x="22" y="24" width="96" height="92" rx="40" fill="#E0855F"/>
+    <rect x="22" y="24" width="96" height="92" rx="40" fill="url(#g)"/>
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <!-- face plate -->
+    <rect x="34" y="40" width="72" height="44" rx="20" fill="#FFF7F1"/>
+    <g id="eyes">
+      <ellipse class="eye" cx="56" cy="60" rx="5" ry="6.5" fill="#37352F"/>
+      <ellipse class="eye" cx="84" cy="60" rx="5" ry="6.5" fill="#37352F"/>
+      <path class="smile-eye" d="M50 62 Q56 54 62 62" stroke="#37352F" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path class="smile-eye" d="M78 62 Q84 54 90 62" stroke="#37352F" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <circle cx="45" cy="72" r="4.5" fill="#F4A98A" opacity=".8"/><circle cx="95" cy="72" r="4.5" fill="#F4A98A" opacity=".8"/>
+    <path d="M64 72 Q70 77 76 72" stroke="#37352F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- book -->
+    <g transform="translate(0,2)">
+      <path d="M40 96 L70 102 L70 122 L40 116 Z" fill="#3E63DD"/>
+      <path d="M100 96 L70 102 L70 122 L100 116 Z" fill="#5B7FF0"/>
+      <path d="M44 99 L68 104 M44 104 L68 109 M96 99 L72 104 M96 104 L72 109" stroke="#fff" stroke-width="1.6" opacity=".7"/>
+    </g>
+    <!-- hands -->
+    <circle cx="38" cy="106" r="7" fill="#E0855F" stroke="#C4643F" stroke-width="1.5"/>
+    <circle cx="102" cy="106" r="7" fill="#E0855F" stroke="#C4643F" stroke-width="1.5"/>
+  </svg>
+  <div class="name">독서 비서</div>
+  <div class="hint">눌러서 말 걸기</div>
+</div>
+<script>
+const LINES=[
+ h=>`${h} <b>우빈님</b>! 오늘은 어떤 책을 펼쳐 볼까요?`,
+ ()=>`책장에 <b>16권</b>이 기다리고 있어요. 한 권만 골라 주시면 제가 기록을 도와드릴게요.`,
+ ()=>`《데미안》 p.122 기억나시죠? "새는 알에서 나오려고 투쟁한다." 오늘도 한 걸음이에요.`,
+ ()=>`하루 <b>20쪽</b>만 읽어도 한 달이면 600쪽이에요. 가볍게 시작해 볼까요?`,
+ ()=>`다 읽은 책은 <b>완독</b>으로 바꿔 주세요. 통계 그래프가 바로 자라나요 📈`,
+ ()=>`마음에 남은 문장은 <b>📝 문장 추가</b> 버튼으로 바로 담아 두세요.`,
+ ()=>`독서보고서는 <b>저자 소개 → 목차 → 인용문</b> 순서로 채우면 금방 끝나요.`,
+ ()=>`기말과제 마감은 <b>12월 17일 19시</b>예요. 우빈님이라면 충분해요!`,
+ ()=>`잠깐 쉬어 가도 괜찮아요. 책은 도망가지 않으니까요 ☕`,
+ ()=>`교보문고 주간 베스트에서 새 책을 골라 볼까요? 위쪽 메뉴에 바로가기가 있어요.`
+];
+const $=id=>document.getElementById(id),ch=$('char'),bb=$('bubble');let i=-1,t;
+function greet(){const H=new Date().getHours();return H<6?'늦은 밤이에요,':H<12?'좋은 아침이에요,':H<18?'안녕하세요,':'좋은 저녁이에요,'}
+function talk(first){
+  i=first?0:(i+1)%LINES.length;
+  bb.innerHTML=LINES[i](greet());bb.classList.remove('on');void bb.offsetWidth;bb.classList.add('on');
+  ch.classList.remove('hop');void ch.getBoundingClientRect();ch.classList.add('hop');ch.classList.add('happy');
+  for(let k=0;k<4;k++){const s=document.createElement('span');s.className='spark';s.textContent=['✨','📖','💬','⭐'][k];
+    const r=ch.getBoundingClientRect();s.style.left=(r.left+r.width/2-7+(k-1.5)*18)+'px';s.style.top=(r.top+20)+'px';s.style.setProperty('--x',((k-1.5)*14)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
+  clearTimeout(t);t=setTimeout(()=>{bb.classList.remove('on');ch.classList.remove('happy')},5200);
+}
+ch.addEventListener('click',()=>talk(false));
+ch.addEventListener('animationend',e=>{if(e.animationName==='hop')ch.classList.remove('hop')});
+setTimeout(()=>talk(true),600);
+</script>
+</body></html>
