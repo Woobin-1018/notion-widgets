@@ -10,7 +10,7 @@ body{font-family:Pretendard,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;
 a{color:inherit;text-decoration:none}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px}
 h2{font-size:22px;font-weight:700;margin:30px 0 3px;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
-h2:first-of-type{margin-top:0}
+section>h2:first-child{margin-top:0}
 .cap{font-size:13px;color:var(--mut);margin-bottom:12px}
 /* quick */
 .quick{display:flex;justify-content:space-around;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px}
@@ -47,17 +47,18 @@ h2:first-of-type{margin-top:0}
 .grid .bd{padding:9px 10px}
 @media(max-width:760px){.row{flex-wrap:wrap}.row>.card{flex:1 1 45%}.grid{grid-template-columns:repeat(3,1fr)}.quick a{width:60px}}
 </style></head><body>
-<nav class="quick" id="quick"></nav>
+<section data-part="1"><nav class="quick" id="quick"></nav>
 <h2>📊 나의 독서 통계</h2><div class="cap">나의 책장 16권 기준 · 표지를 누르면 교보문고 상세 페이지가 열립니다</div>
 <div class="row" id="nums"></div>
 <div class="row"><div class="card"><div class="tt">분야별 권수</div><div class="dn"><svg id="donut" width="150" height="150"></svg><div class="leg" id="leg" style="flex:1"></div></div></div>
 <div class="card"><div class="tt">분야별 쪽수 합계</div><div id="hb" style="flex:1;display:flex;flex-direction:column;justify-content:space-around"></div></div></div>
 <div class="row"><div class="card" style="flex:1.3"><div class="tt">출판연도별 권수</div><div class="cols" id="cols"></div><div class="xl" id="xl"></div></div>
 <div class="card"><div class="tt">읽기 상태</div><div class="st" id="st"></div><div class="sl" id="sl"></div><div class="tt" style="margin:16px 0 2px">분야별 완독 진행</div><div id="gprog"></div></div></div>
-<h2>🆕 새로 나온 책</h2><div class="cap" id="newcap"></div><div class="strip" id="new"></div>
+</section><section data-part="2"><h2>🆕 새로 나온 책</h2><div class="cap" id="newcap"></div><div class="strip" id="new"></div>
 <h2>🏆 교보문고 주간 베스트</h2><div class="cap">2026.11.18 ~ 11.24 종합 순위 기준</div><div class="best" id="best"></div><button class="more" id="more">순위 더보기 ▾</button>
-<h2>📚 분야별 서가</h2><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
+</section><section data-part="3"><h2>📚 분야별 서가</h2><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
 <script>
+const part=new URLSearchParams(location.search).get('part');if(part)document.querySelectorAll('section').forEach(x=>{if(x.dataset.part!==part)x.style.display='none'});
 const B=[{"t": "가호", "g": "소설", "a": "무라카미 하루키", "pub": "문학동네", "d": "2026-10-21", "p": 376, "pid": "S000221505184", "isbn": "9791141691370", "r": 1, "s": "읽고 싶음"}, {"t": "트렌드 코리아 2027", "g": "경제경영", "a": "김난도 외", "pub": "미래의창", "d": "2026-09-30", "p": 400, "pid": "S000221151022", "isbn": "9791124073483", "r": 2, "s": "읽고 싶음"}, {"t": "세네카, 오늘을 빼앗기고 있는 당신에게", "g": "철학", "a": "세네카", "pub": "논픽션", "d": "2026-07-01", "p": 236, "pid": "S000220308313", "isbn": "9791199489561", "r": 4, "s": "읽고 싶음"}, {"t": "싯다르타", "g": "소설", "a": "헤르만 헤세", "pub": "민음사", "d": "2002-01-20", "p": 240, "pid": "S000000620195", "isbn": "9788937460586", "r": 5, "s": "읽고 싶음"}, {"t": "한국사 이상현상 연구원", "g": "소설", "a": "최인서", "pub": "다이브", "d": "2026-08-31", "p": 500, "pid": "S000220693844", "isbn": "9791124137635", "r": 8, "s": "읽고 싶음"}, {"t": "모순", "g": "소설", "a": "양귀자", "pub": "쓰다", "d": "2013-04-01", "p": 307, "pid": "S000001632467", "isbn": "9788998441012", "r": 9, "s": "읽고 싶음"}, {"t": "서늘한 대화", "g": "과학·AI", "a": "정재승", "pub": "어크로스", "d": "2026-10-15", "p": 432, "pid": "S000221565159", "isbn": "9791167743350", "r": 11, "s": "읽고 싶음"}, {"t": "가짜 돈 진짜 부", "g": "경제경영", "a": "박종훈", "pub": "글로퍼스", "d": "2026-10-16", "p": 412, "pid": "S000221580226", "isbn": "9791198987679", "r": 12, "s": "읽고 싶음"}, {"t": "쇼펜하우어 인생수업", "g": "철학", "a": "쇼펜하우어", "pub": "하이스트", "d": "2024-02-20", "p": 0, "pid": "S000212414274", "isbn": "9791193282045", "r": 13, "s": "읽고 싶음"}, {"t": "브람스를 좋아하세요", "g": "소설", "a": "프랑수아즈 사강", "pub": "민음사", "d": "2008-05-02", "p": 160, "pid": "S000000620316", "isbn": "9788937461798", "r": 14, "s": "읽고 싶음"}, {"t": "옥스브리지의 철학 수업", "g": "철학", "a": "고요엘", "pub": "상상스퀘어", "d": "2026-09-02", "p": 608, "pid": "S000220923864", "isbn": "9791124248584", "r": 15, "s": "읽고 싶음"}, {"t": "마음의 어휘력", "g": "에세이", "a": "조아란 외", "pub": "페이지2북스", "d": "2026-08-11", "p": 240, "pid": "S000220636999", "isbn": "9791169852180", "r": 16, "s": "읽고 싶음"}, {"t": "공부의 종말", "g": "과학·AI", "a": "로랑 알렉상드르 외", "pub": "부키", "d": "2026-11-11", "p": 328, "pid": "S000221875921", "isbn": "9791175780590", "r": 17, "s": "읽고 싶음"}, {"t": "수족관", "g": "소설", "a": "유래혁", "pub": "포스터샵", "d": "2024-01-11", "p": 380, "pid": "S000211748790", "isbn": "9791198547514", "r": 18, "s": "읽고 싶음"}, {"t": "데미안", "g": "소설", "a": "헤르만 헤세", "pub": "민음사", "d": "2009-01-20", "p": 248, "pid": "S000000620181", "isbn": "9788937460449", "r": 19, "s": "읽고 싶음"}, {"t": "빨강의 자서전", "g": "시", "a": "앤 카슨", "pub": "한겨레출판", "d": "2024-11-25", "p": 0, "pid": "S000214881373", "isbn": "9791172131784", "r": 20, "s": "읽고 싶음"}], L={"ing": "https://app.notion.com/p/424bef24b25f80ddadcdc90a70499ced?v=424bef24b25f8055bce2000cafd5dd8f", "done": "https://app.notion.com/p/424bef24b25f80ddadcdc90a70499ced?v=424bef24b25f8041a183000c00e82135", "want": "https://app.notion.com/p/424bef24b25f80ddadcdc90a70499ced?v=424bef24b25f80b2b850000c2c53564f", "all": "https://app.notion.com/p/424bef24b25f80ddadcdc90a70499ced?v=424bef24b25f802987c2000cb7fdf831", "report": "https://app.notion.com/p/41dbef24b25f801b921dc1c2c8073b2d", "kyobo": "https://store.kyobobook.co.kr/bestseller/total/weekly"};
 const cov=b=>`https://contents.kyobobook.co.kr/sih/fit-in/300x0/pdt/${b.isbn}.jpg`;
 const url=b=>`https://product.kyobobook.co.kr/detail/${b.pid}`;
