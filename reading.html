@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>독서 데이터베이스</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--blue:#2E6BFF;--ink:#37352F;--mut:#9B9A97;--line:#E9E9E7;--soft:#F7F7F5}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent}
+body{font-family:Pretendard,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;color:var(--ink);padding:2px 2px 0}
+a{color:inherit;text-decoration:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px}
+h2{font-size:22px;font-weight:700;margin:30px 0 3px;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+h2:first-of-type{margin-top:0}
+.cap{font-size:13px;color:var(--mut);margin-bottom:12px}
+/* quick */
+.quick{display:flex;justify-content:space-around;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px}
+.quick a{text-align:center;font-size:12px;width:90px}
+.quick .ic{width:52px;height:52px;margin:0 auto 6px;border-radius:16px;background:#F3F6FF;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .2s,background .2s}
+.quick a:hover .ic{transform:translateY(-3px);background:#E4ECFF}
+/* stats */
+.row{display:flex;gap:10px;margin-bottom:10px}.row>.card{flex:1;min-width:0;padding:12px 14px;display:flex;flex-direction:column}
+.lab{font-size:12px;color:var(--mut)}.big{font-size:28px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}.big small{font-size:13px;font-weight:600;color:var(--mut);margin-left:3px}
+.tt{font-size:13px;font-weight:600;margin-bottom:6px}
+.dn{display:flex;align-items:center;gap:18px}.leg div{display:flex;align-items:center;gap:6px;font-size:12px;margin:5px 0}.leg i{width:9px;height:9px;border-radius:2px;display:inline-block}.leg span{margin-left:auto;color:var(--mut)}
+.hb{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:12px}.hb .k{width:58px;color:var(--mut)}.hb .tr{flex:1;background:#F1F1EF;border-radius:3px;height:13px}.hb .tr b{display:block;height:100%;background:var(--blue);border-radius:3px;width:0;transition:width .8s}.hb .v{width:46px;text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:flex;gap:4px;flex:1;min-height:112px;align-items:flex-end;border-bottom:1px solid var(--line)}.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.col span{font-size:11px;color:var(--mut);margin-bottom:2px}.col i{display:block;width:24px;border-radius:3px 3px 0 0;background:#B3CAFF;height:0;transition:height .8s}.col.hot i{background:var(--blue)}
+.xl{display:flex;gap:4px;margin-top:4px}.xl div{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.st{display:flex;height:14px;border-radius:4px;overflow:hidden;margin-top:18px;background:#F1F1EF}.sl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:10px;gap:6px;flex-wrap:wrap}
+.foot{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.5}
+/* covers */
+.cv{display:block;color:transparent;font-size:0;background:#eee;border-radius:2px;box-shadow:2px 3px 8px rgba(0,0,0,.13);object-fit:cover}
+.strip{display:flex;gap:18px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.strip a{width:120px;flex:none}.strip .cv{width:112px;height:160px;transition:transform .2s}.strip a:hover .cv{transform:translateY(-4px)}
+.bt{font-size:13px;font-weight:600;margin-top:9px;line-height:1.3;height:34px;overflow:hidden}.bs{font-size:11px;color:var(--mut);margin-top:3px}
+/* best */
+.best a{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #F1F1EF}
+.best .rk{font-weight:800;font-size:22px;width:30px;text-align:center;color:var(--mut)}.best .rk.top{color:var(--blue)}
+.best .cv{width:44px;height:62px}.best .in{flex:1;min-width:0}.best .nm{font-size:14px;font-weight:600}.best .sb{font-size:12px;color:var(--mut);margin-top:2px}
+.tag{font-size:11px;padding:2px 7px;border-radius:3px;background:#F1F1EF;white-space:nowrap}
+.more{display:block;text-align:center;font-size:12px;color:var(--mut);padding:10px;cursor:pointer;border:0;background:none;width:100%;font-family:inherit}
+/* tabs */
+.tabs{border-bottom:1px solid var(--line);margin:6px 0 14px;display:flex;gap:18px;flex-wrap:wrap}
+.tabs button{border:0;background:none;font-family:inherit;font-size:14px;color:var(--mut);padding:8px 2px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);font-weight:700;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.grid a{overflow:hidden;display:block}.grid .top{background:var(--soft);height:132px;display:flex;align-items:center;justify-content:center}.grid .cv{width:80px;height:114px}
+.grid .bd{padding:9px 10px}
+@media(max-width:760px){.row{flex-wrap:wrap}.row>.card{flex:1 1 45%}.grid{grid-template-columns:repeat(3,1fr)}.quick a{width:60px}}
+</style></head><body>
+<nav class="quick" id="quick"></nav>
+<h2>📊 나의 독서 통계</h2><div class="cap">나의 책장 16권 기준 · 표지를 누르면 교보문고 상세 페이지가 열립니다</div>
+<div class="row" id="nums"></div>
+<div class="row"><div class="card"><div class="tt">분야별 권수</div><div class="dn"><svg id="donut" width="150" height="150"></svg><div class="leg" id="leg" style="flex:1"></div></div></div>
+<div class="card"><div class="tt">분야별 쪽수 합계</div><div id="hb" style="flex:1;display:flex;flex-direction:column;justify-content:space-around"></div></div></div>
+<div class="row"><div class="card" style="flex:1.3"><div class="tt">출판연도별 권수</div><div class="cols" id="cols"></div><div class="xl" id="xl"></div></div>
+<div class="card"><div class="tt">읽기 상태</div><div class="st" id="st"></div><div class="sl" id="sl"></div><div class="tt" style="margin:16px 0 2px">분야별 완독 진행</div><div id="gprog"></div></div></div>
+<h2>🆕 새로 나온 책</h2><div class="cap" id="newcap"></div><div class="strip" id="new"></div>
+<h2>🏆 교보문고 주간 베스트</h2><div class="cap">2026.11.18 ~ 11.24 종합 순위 기준</div><div class="best" id="best"></div><button class="more" id="more">순위 더보기 ▾</button>
+<h2>📚 분야별 서가</h2><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
+<script>
+const B=[{"t": "가호", "g": "소설", "a": "무라카미 하루키", "pub": "문학동네", "d": "2026-10-21", "p": 376, "pid": "S000221505184", "isbn": "9791141691370", "r": 1, "s": "읽고 싶음"}, {"t": "트렌드 코리아 2027", "g": "경제경영", "a": "김난도 외", "pub": "미래의창", "d": "2026-09-30", "p": 400, "pid": "S000221151022", "isbn": "9791124073483", "r": 2, "s": "읽고 싶음"}, {"t": "세네카, 오늘을 빼앗기고 있는 당신에게", "g": "철학", "a": "세네카", "pub": "논픽션", "d": "2026-07-01", "p": 236, "pid": "S000220308313", "isbn": "9791199489561", "r": 4, "s": "읽고 싶음"}, {"t": "싯다르타", "g": "소설", "a": "헤르만 헤세", "pub": "민음사", "d": "2002-01-20", "p": 240, "pid": "S000000620195", "isbn": "9788937460586", "r": 5, "s": "읽고 싶음"}, {"t": "한국사 이상현상 연구원", "g": "소설", "a": "최인서", "pub": "다이브", "d": "2026-08-31", "p": 500, "pid": "S000220693844", "isbn": "9791124137635", "r": 8, "s": "읽고 싶음"}, {"t": "모순", "g": "소설", "a": "양귀자", "pub": "쓰다", "d": "2013-04-01", "p": 307, "pid": "S000001632467", "isbn": "9788998441012", "r": 9, "s": "읽고 싶음"}, {"t": "서늘한 대화", "g": "과학·AI", "a": "정재승", "pub": "어크로스", "d": "2026-10-15", "p": 432, "pid": "S000221565159", "isbn": "9791167743350", "r": 11, "s": "읽고 싶음"}, {"t": "가짜 돈 진짜 부", "g": "경제경영", "a": "박종훈", "pub": "글로퍼스", "d": "2026-10-16", "p": 412, "pid": "S000221580226", "isbn": "9791198987679", "r": 12, "s": "읽고 싶음"}, {"t": "쇼펜하우어 인생수업", "g": "철학", "a": "쇼펜하우어", "pub": "하이스트", "d": "2024-02-20", "p": 0, "pid": "S000212414274", "isbn": "9791193282045", "r": 13, "s": "읽고 싶음"}, {"t": "브람스를 좋아하세요", "g": "소설", "a": "프랑수아즈 사강", "pub": "민음사", "d": "2008-05-02", "p": 160, "pid": "S000000620316", "isbn": "9788937461798", "r": 14, "s": "읽고 싶음"}, {"t": "옥스브리지의 철학 수업", "g": "철학", "a": "고요엘", "pub": "상상스퀘어", "d": "2026-09-02", "p": 608, "pid": "S000220923864", "isbn": "9791124248584", "r": 15, "s": "읽고 싶음"}, {"t": "마음의 어휘력", "g": "에세이", "a": "조아란 외", "pub": "페이지2북스", "d": "2026-08-11", "p": 240, "pid": "S000220636999", "isbn": "9791169852180", "r": 16, "s": "읽고 싶음"}, {"t": "공부의 종말", "g": "과학·AI", "a": "로랑 알렉상드르 외", "pub": "부키", "d": "2026-11-11", "p": 328, "pid": "S000221875921", "isbn": "9791175780590", "r": 17, "s": "읽고 싶음"}, {"t": "수족관", "g": "소설", "a": "유래혁", "pub": "포스터샵", "d": "2024-01-11", "p": 380, "pid": "S000211748790", "isbn": "9791198547514", "r": 18, "s": "읽고 싶음"}, {"t": "데미안", "g": "소설", "a": "헤르만 헤세", "pub": "민음사", "d": "2009-01-20", "p": 248, "pid": "S000000620181", "isbn": "9788937460449", "r": 19, "s": "읽고 싶음"}, {"t": "빨강의 자서전", "g": "시", "a": "앤 카슨", "pub": "한겨레출판", "d": "2024-11-25", "p": 0, "pid": "S000214881373", "isbn": "9791172131784", "r": 20, "s": "읽고 싶음"}], L={"ing": "https://app.notion.com/p/424bef24b25f80ddadcdc90a70499ced?v=424bef24b25f8055bce2000cafd5dd8f", "done": "https://app.notion.com/p/424bef24b25f80ddadcdc90a70499ced?v=424bef24b25f8041a183000c00e82135", "want": "https://app.notion.com/p/424bef24b25f80ddadcdc90a70499ced?v=424bef24b25f80b2b850000c2c53564f", "all": "https://app.notion.com/p/424bef24b25f80ddadcdc90a70499ced?v=424bef24b25f802987c2000cb7fdf831", "report": "https://app.notion.com/p/41dbef24b25f801b921dc1c2c8073b2d", "kyobo": "https://store.kyobobook.co.kr/bestseller/total/weekly"};
+const cov=b=>`https://contents.kyobobook.co.kr/sih/fit-in/300x0/pdt/${b.isbn}.jpg`;
+const url=b=>`https://product.kyobobook.co.kr/detail/${b.pid}`;
+const img=b=>`<img class="cv" loading="lazy" src="${cov(b)}" alt="">`;
+const $=id=>document.getElementById(id);
+$('quick').innerHTML=[['📖','읽는 중',L.ing],['✅','완독',L.done],['🔖','읽고 싶은',L.want],['📝','독서보고서',L.report],['🗂️','전체 목록',L.all],['🔗','교보문고',L.kyobo]].map(([e,t,h])=>`<a href="${h}" target="_blank" rel="noopener"><div class="ic">${e}</div>${t}</a>`).join('');
+const cnt=k=>B.filter(b=>b.s===k).length, pages=B.reduce((a,b)=>a+b.p,0);
+$('nums').innerHTML=[['📚 전체 도서',B.length,'권'],['📖 읽는 중',cnt('읽는 중'),'권'],['✅ 완독',cnt('완독'),'권'],['📄 총 쪽수',pages.toLocaleString(),'쪽']].map(([l,v,u])=>`<div class="card"><div class="lab">${l}</div><div class="big">${v}<small>${u}</small></div></div>`).join('');
+const gc={};B.forEach(b=>gc[b.g]=(gc[b.g]||0)+1);const cats=Object.entries(gc).sort((a,b)=>b[1]-a[1]);
+const SH=['#2E6BFF','#5C8DFF','#8AADFF','#B3CAFF','#D3E0FF','#E8EFFF'];
+{let a=0,R=58,C=2*Math.PI*R,s='';cats.forEach(([k,v],i)=>{const l=C*v/B.length;s+=`<circle r="${R}" cx="75" cy="75" fill="none" stroke="${SH[i]}" stroke-width="24" stroke-dasharray="${l-2} ${C-l+2}" stroke-dashoffset="${-a}" transform="rotate(-90 75 75)"/>`;a+=l});
+$('donut').innerHTML=s+`<text x="75" y="74" text-anchor="middle" font-size="26" font-weight="800" fill="#37352F">${B.length}</text><text x="75" y="93" text-anchor="middle" font-size="11" fill="#9B9A97">권</text>`;
+$('leg').innerHTML=cats.map(([k,v],i)=>`<div><i style="background:${SH[i]}"></i>${k}<span>${v}권</span></div>`).join('')}
+const gp={};B.forEach(b=>{if(b.p)gp[b.g]=(gp[b.g]||0)+b.p});const ge=Object.entries(gp).sort((a,b)=>b[1]-a[1]),mx=ge[0][1];
+$('hb').innerHTML=ge.map(([k,v])=>`<div class="hb"><span class="k">${k}</span><div class="tr"><b data-w="${v/mx*100}"></b></div><span class="v">${v.toLocaleString()}</span></div>`).join('');
+const yr={};B.forEach(b=>{const y=b.d.slice(0,4);yr[y]=(yr[y]||0)+1});const ys=Object.keys(yr).sort(),ym=Math.max(...Object.values(yr)),cy=String(new Date().getFullYear());
+$('cols').innerHTML=ys.map(y=>`<div class="col ${y===cy?'hot':''}"><span>${yr[y]}</span><i data-h="${yr[y]/ym*82}"></i></div>`).join('');$('xl').innerHTML=ys.map(y=>`<div>${y}</div>`).join('');
+const S=[['🔖 읽고 싶음','읽고 싶음','#B3CAFF'],['📖 읽는 중','읽는 중','#5C8DFF'],['✅ 완독','완독','#2E6BFF']];
+$('st').innerHTML=S.map(([l,k,c])=>cnt(k)?`<div style="flex:${cnt(k)};background:${c}"></div>`:'').join('');$('sl').innerHTML=S.map(([l,k])=>`<span>${l} ${cnt(k)}</span>`).join('');
+$('gprog').innerHTML=cats.map(([k,v])=>{const d=B.filter(b=>b.g===k&&b.s==='완독').length,r=B.filter(b=>b.g===k&&b.s==='읽는 중').length;return `<div class="hb"><span class="k">${k}</span><div class="tr" style="display:flex;overflow:hidden"><b data-w="${d/v*100}"></b><b data-w="${r/v*100}" style="background:#B3CAFF;border-radius:0"></b></div><span class="v">${d}/${v}</span></div>`}).join('');
+const nw=B.filter(b=>b.d.slice(0,4)===cy).sort((a,b)=>b.d.localeCompare(a.d));
+$('newcap').textContent=`${cy}년에 나온 책 ${nw.length}권 · 최신순 · 옆으로 넘겨 보세요`;
+$('new').innerHTML=nw.map(b=>`<a href="${url(b)}" target="_blank" rel="noopener">${img(b)}<div class="bt">${b.t}</div><div class="bs">${b.a} · ${b.d.slice(5).replace('-','.')}</div></a>`).join('');
+const rk=[...B].sort((a,b)=>a.r-b.r);let open=false;
+function best(){$('best').innerHTML=rk.slice(0,open?rk.length:5).map((b,i)=>`<a href="${url(b)}" target="_blank" rel="noopener"><div class="rk ${i<3?'top':''}">${b.r}</div>${img(b)}<div class="in"><div class="nm">${b.t}</div><div class="sb">${b.a} · ${b.pub}</div></div><span class="tag">${b.g}</span></a>`).join('');$('more').textContent=open?'접기 ▴':`순위 더보기 (${rk.length}권) ▾`}
+$('more').onclick=()=>{open=!open;best()};best();
+const tabs=['전체',...cats.map(c=>c[0])];let cur='전체';
+function shelf(){$('tabs').innerHTML=tabs.map(t=>`<button class="${t===cur?'on':''}" data-t="${t}">${t}${t==='전체'?'':' '+gc[t]}</button>`).join('');
+$('grid').innerHTML=B.filter(b=>cur==='전체'||b.g===cur).map(b=>`<a class="card" href="${url(b)}" target="_blank" rel="noopener"><div class="top">${img(b)}</div><div class="bd"><div class="bt" style="margin-top:0">${b.t}</div><div class="bs">${b.a}</div></div></a>`).join('');
+document.querySelectorAll('#tabs button').forEach(x=>x.onclick=()=>{cur=x.dataset.t;shelf()})}
+shelf();
+requestAnimationFrame(()=>setTimeout(()=>{document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h+'%')},60));
+</script></body></html>
