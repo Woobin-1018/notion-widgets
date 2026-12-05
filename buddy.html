@@ -4,26 +4,27 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#37352F;overflow:hidden}
-.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 10px 10px;position:relative;user-select:none}
-.bubble{position:absolute;left:50%;top:10px;transform:translate(-50%,8px) scale(.92);opacity:0;width:calc(100% - 20px);max-width:260px;background:#fff;border:1px solid #E4E2DD;border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.5;box-shadow:0 6px 18px rgba(55,53,47,.10);transition:opacity .25s,transform .3s cubic-bezier(.2,1.4,.4,1);pointer-events:none;text-align:left;word-break:keep-all}
-.bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
-.bubble:after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid #E4E2DD;border-bottom:1px solid #E4E2DD;transform:translateX(-50%) rotate(45deg)}
+.wrap{height:100%;display:flex;align-items:center;gap:12px;padding:6px 8px;user-select:none}
+.me{flex:none;display:flex;flex-direction:column;align-items:center;width:104px}
+.bubble{position:relative;flex:1;min-width:0;background:#fff;border:1px solid #E4E2DD;border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.55;box-shadow:0 4px 14px rgba(55,53,47,.08);text-align:left;word-break:keep-all;transform-origin:0 50%}
+.bubble.pop{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:scale(.9);opacity:.3}100%{transform:scale(1);opacity:1}}
+.bubble:after{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:#fff;border-left:1px solid #E4E2DD;border-bottom:1px solid #E4E2DD;transform:translateY(-50%) rotate(45deg)}
 .bubble b{color:#D97757}
-.char{width:132px;height:132px;cursor:pointer;animation:bob 3s ease-in-out infinite;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
+.char{width:96px;height:96px;cursor:pointer;animation:bob 3s ease-in-out infinite;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
 .char.hop{animation:hop .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes hop{0%{transform:scale(1,1)}25%{transform:scale(1.12,.86)}55%{transform:translateY(-16px) scale(.94,1.08)}100%{transform:translateY(0) scale(1,1)}}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 .happy .eye{display:none}.smile-eye{display:none}.happy .smile-eye{display:block}
-.name{margin-top:6px;font-size:12px;font-weight:600}
+.name{margin-top:2px;font-size:12px;font-weight:600}
 .hint{font-size:11px;color:#9B9A97;margin-top:2px}
 .spark{position:absolute;font-size:14px;pointer-events:none;animation:fly .9s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),-46px) scale(.6);opacity:0}}
 </style></head><body>
 <div class="wrap" id="wrap">
-  <div class="bubble" id="bubble"></div>
-  <svg class="char" id="char" viewBox="0 0 140 140" aria-label="독서 비서 캐릭터">
+  <div class="me"><svg class="char" id="char" viewBox="0 0 140 140" aria-label="독서 비서 캐릭터">
     <ellipse cx="70" cy="132" rx="38" ry="5" fill="#000" opacity=".07"/>
     <!-- antenna -->
     <line x1="70" y1="26" x2="70" y2="12" stroke="#C4643F" stroke-width="3" stroke-linecap="round"/>
@@ -53,7 +54,8 @@ html,body{height:100%;background:#fff;font-family:-apple-system,BlinkMacSystemFo
     <circle cx="102" cy="106" r="7" fill="#E0855F" stroke="#C4643F" stroke-width="1.5"/>
   </svg>
   <div class="name">독서 비서</div>
-  <div class="hint">눌러서 말 걸기</div>
+  <div class="hint">눌러서 말 걸기</div></div>
+  <div class="bubble" id="bubble"></div>
 </div>
 <script>
 const LINES=[
@@ -72,14 +74,14 @@ const $=id=>document.getElementById(id),ch=$('char'),bb=$('bubble');let i=-1,t;
 function greet(){const H=new Date().getHours();return H<6?'늦은 밤이에요,':H<12?'좋은 아침이에요,':H<18?'안녕하세요,':'좋은 저녁이에요,'}
 function talk(first){
   i=first?0:(i+1)%LINES.length;
-  bb.innerHTML=LINES[i](greet());bb.classList.remove('on');void bb.offsetWidth;bb.classList.add('on');
+  bb.innerHTML=LINES[i](greet());bb.classList.remove('pop');void bb.offsetWidth;bb.classList.add('pop');
   ch.classList.remove('hop');void ch.getBoundingClientRect();ch.classList.add('hop');ch.classList.add('happy');
   for(let k=0;k<4;k++){const s=document.createElement('span');s.className='spark';s.textContent=['✨','📖','💬','⭐'][k];
-    const r=ch.getBoundingClientRect();s.style.left=(r.left+r.width/2-7+(k-1.5)*18)+'px';s.style.top=(r.top+20)+'px';s.style.setProperty('--x',((k-1.5)*14)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
-  clearTimeout(t);t=setTimeout(()=>{bb.classList.remove('on');ch.classList.remove('happy')},5200);
+    const r=ch.getBoundingClientRect();s.style.left=(r.left+r.width/2-7+(k-1.5)*18)+'px';s.style.top=(r.top+10)+'px';s.style.setProperty('--x',((k-1.5)*14)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
+  clearTimeout(t);t=setTimeout(()=>ch.classList.remove('happy'),2500);
 }
 ch.addEventListener('click',()=>talk(false));
 ch.addEventListener('animationend',e=>{if(e.animationName==='hop')ch.classList.remove('hop')});
-setTimeout(()=>talk(true),600);
+talk(true);
 </script>
 </body></html>
