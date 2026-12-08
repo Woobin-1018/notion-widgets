@@ -1,0 +1,34 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+html,body{margin:0;height:100%;background:#1F1E1D}
+body{font-family:'Galmuri11','Galmuri9',monospace;color:#F0EEE6;display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:none}
+.w{width:100%;max-width:320px;padding:14px 14px 12px;box-sizing:border-box}
+.top{display:flex;justify-content:space-between;font-size:11px;color:#8A8880;letter-spacing:.5px}
+.ch{display:flex;align-items:flex-end;gap:12px;margin:12px 0 8px}
+.ch img{width:64px;image-rendering:pixelated;animation:b 1.2s steps(2) infinite}
+@keyframes b{50%{transform:translateY(-3px)}}
+.dd{font-family:'Galmuri14','Galmuri11',monospace;font-size:40px;line-height:1;color:#DB7759}
+.lb{font-size:12px;color:#F0EEE6;margin-top:4px}
+.bar{height:8px;background:#2E2C29;margin-top:10px;display:flex;gap:2px}
+.bar i{flex:1;background:#2E2C29}.bar i.on{background:#DB7759}
+.ft{display:flex;justify-content:space-between;font-size:11px;color:#8A8880;margin-top:8px}
+.cur{display:inline-block;width:7px;height:12px;background:#F0EEE6;vertical-align:-2px;animation:c 1s steps(1) infinite}
+@keyframes c{50%{opacity:0}}
+</style></head><body><div class="w">
+<div class="top"><span id="dt">2026.12.08</span><span id="tm">00:00</span></div>
+<div class="ch"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABkCAYAAAABtjuPAAABG0lEQVR42u3dQQ2EMBBA0Q5ZK4hAABpQsB5WAh5QgAYEIAIxYIFsJgHKe2fSkPLTniZESbb9hr1QrXacI3O9xpZyJQEiQAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAkSAIECe63P3F+ym5dRz67d/1YerZV+cgAgQAYIAESAIEAGCABEgCBABggARIAgQAYIAESAIEAHCX8J/PXACIkAQIAIEASJAECACBAEiQBAgAgQBIkAQIAIEASJAECCPE9kLmjGpWzvO4QTEFQwCRIAgQAQIAkSAIEAECAJEgCBABAgCRIAgQAQIAqRUNxNSkmdHzs4gZK9nX5yAuIJBgAgQBIgAQYAIEASIAEGACBAEiABBgAgQBIgAQYDc2AEfPiFw1xuatgAAAABJRU5ErkJggg=="><div><div class="dd" id="dd">D-0</div><div class="lb">기말 포트폴리오 제출</div></div></div>
+<div class="bar" id="bar"></div>
+<div class="ft"><span>12/17 (목) 19:00</span><span>~/woobin<span class="cur"></span></span></div>
+</div><script>
+const due=new Date('2026-12-17T19:00:00+09:00'),start=new Date('2026-12-01T00:00:00+09:00');
+const bar=document.getElementById('bar');for(let i=0;i<16;i++)bar.appendChild(document.createElement('i'));
+function kst(){return new Date(Date.now()+9*3600e3)}
+function tick(){const k=kst(),p=n=>String(n).padStart(2,'0');
+document.getElementById('dt').textContent=k.getUTCFullYear()+'.'+p(k.getUTCMonth()+1)+'.'+p(k.getUTCDate());
+document.getElementById('tm').textContent=p(k.getUTCHours())+':'+p(k.getUTCMinutes());
+const today=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()),dd=Math.round((Date.UTC(2026,11,17)-today)/864e5);
+document.getElementById('dd').textContent=dd>0?'D-'+dd:dd===0?'D-DAY':'D+'+(-dd);
+const r=Math.min(1,Math.max(0,(Date.now()-start)/(due-start)));[...bar.children].forEach((e,i)=>e.className=i<Math.round(r*16)?'on':'')}
+tick();setInterval(tick,30000);
+</script></body></html>
